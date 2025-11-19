@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Store</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>"World of Movies" Store</h1>
+  </header>
+
+  <main>
+    <!-- Section for adding a new movie -->
+    <section class="add-movie-section">
+      <h2>Add a New Movie</h2>
+      <button id="toggle-form-btn">+ Add Movie</button>
+      <form id="add-movie-form">
+        <div class="form-group">
+          <label for="name">Name:</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="genre">Genre:</label>
+          <input type="text" id="genre" required>
+        </div>
+        <div class="form-group">
+          <label for="director">Director:</label>
+          <input type="text" id="director" required>
+        </div>
+        <div class="form-group">
+          <label for="starring">Starring:</label>
+          <input type="text" id="starring" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Description:</label>
+          <textarea id="description" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="url">URL</label>
+          <input type="url" id="url" name="url" required>
+        </div>
+        <div class="form-group">
+          <label for="price">Price:</label>
+          <input type="number" id="price" step="0.01" required>
+        </div>
+        <button type="submit">Add Movie</button>
+      </form>
+    </section>
+
+    <!-- Section for displaying the movie list -->
+    <section class="movie-list-section">
+      <h2>Movie Catalog</h2>
+      <div id="movie-list" class="movie-grid">
+        <!-- Movie cards will be inserted here by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 World of Movies</p>
+  </footer>
+
+  <!-- Edit Movie Modal -->
+  <div id="edit-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <h2>Edit Movie</h2>
+      <form id="edit-movie-form">
+        <input type="hidden" id="edit-movie-id">
+        <div class="form-group">
+          <label for="edit-name">Name:</label>
+          <input type="text" id="edit-name" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-genre">Genre:</label>
+          <input type="text" id="edit-genre" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-director">Director:</label>
+          <input type="text" id="edit-director" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-starring">Starring:</label>
+          <input type="text" id="edit-starring" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-description">Description:</label>
+          <textarea id="edit-description" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="edit-url">URL:</label>
+          <input type="url" id="edit-url" name="url" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-price">Price:</label>
+          <input type="number" id="edit-price" step="0.01" required>
+        </div>
+        <button type="submit">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Connect our JavaScript file -->
+  <script src="/app.js"></script>
+</body>
+</html>
