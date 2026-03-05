@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const deleteMovie = async (movieId) => {
         if (!confirm('Вы уверены, что хотите удалить этот фильм?')) {
             return;
-        n}
+        }
 
         const mutation = `
             mutation DeleteMovie($id: ID!) {

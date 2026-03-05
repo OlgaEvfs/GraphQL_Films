@@ -40,14 +40,20 @@ app.get('/', (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 // Синхронизируем модели с базой данных и запускаем сервер
-sequelize.sync()
-    .then(() => {
-        console.log('База данных подключена и синхронизирована.');
-        app.listen(PORT, () => {
-            console.log(`Сервер запущен на порту ${PORT}. Откройте http://localhost:${PORT}`);
-            console.log(`GraphiQL доступен по адресу http://localhost:${PORT}/graphql`);
+// В режиме тестов мы не запускаем сервер на порту здесь
+if (process.env.NODE_ENV !== 'test') {
+    sequelize.sync()
+        .then(() => {
+            console.log('База данных подключена и синхронизирована.');
+            app.listen(PORT, () => {
+                console.log(`Сервер запущен на порту ${PORT}. Откройте http://localhost:${PORT}`);
+                console.log(`GraphiQL доступен по адресу http://localhost:${PORT}/graphql`);
+            });
+        })
+        .catch(err => {
+            console.error('Ошибка подключения к базе данных:', err);
         });
-    })
-    .catch(err => {
-        console.error('Ошибка подключения к базе данных:', err);
-    });
+}
+
+// Экспортируем app для тестов
+module.exports = app;

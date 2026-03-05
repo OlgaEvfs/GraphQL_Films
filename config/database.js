@@ -1,13 +1,21 @@
 // Импортируем Sequelize
 const { Sequelize } = require('sequelize');
 
-// Создаем новый экземпляр Sequelize для подключения к базе данных
-// ВАЖНО: Замените 'movie_store', 'root' и '' на имя вашей базы данных,
-// имя пользователя и пароль для MySQL.
-const sequelize = new Sequelize('movie_store', 'root', '', {
-    host: 'localhost', // Хост, на котором запущен ваш сервер MySQL (обычно 'localhost')
-    dialect: 'mysql'   // Указываем, что мы используем MySQL
-});
+// Конфигурация для различных режимов (test или development)
+let sequelize;
 
-// Экспортируем созданный экземпляр sequelize, чтобы использовать его в других частях приложения
+if (process.env.NODE_ENV === 'test') {
+    // В режиме тестирования используем SQLite в памяти
+    sequelize = new Sequelize('sqlite::memory:', {
+        logging: false // Отключаем логи для чистоты вывода тестов
+    });
+} else {
+    // В обычном режиме используем MySQL
+    sequelize = new Sequelize('movie_store', 'root', '', {
+        host: 'localhost',
+        dialect: 'mysql'
+    });
+}
+
+// Экспортируем созданный экземпляр sequelize
 module.exports = sequelize;
